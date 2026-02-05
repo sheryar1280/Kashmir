@@ -33,9 +33,9 @@
                 font-family: "Poppins", sans-serif;
                 background: linear-gradient(
                     135deg,
-                    #6f4e37 0%,
-                    #a67c52 20%,
-                    #f3e9dc 100%
+                    #ff671f 0%,
+                    /* Kashmir saffron */ #ffffff 20%,
+                    /* White */ #046a38 100% /* Kashmir green */
                 );
                 min-height: 100vh;
                 overflow: hidden;
@@ -52,7 +52,7 @@
             }
 
             .coffee-cup {
-                color: #6f4e37;
+                color: #8b4513; /* Darker brown for better contrast */
                 animation: coffee-steam 3s infinite;
             }
 
@@ -112,7 +112,7 @@
                 position: fixed;
                 top: 20px;
                 right: 20px;
-                background: rgba(111, 78, 55, 0.9);
+                background: rgba(255, 103, 31, 0.9); /* Saffron */
                 color: white;
                 padding: 12px 20px;
                 border-radius: 10px;
@@ -175,19 +175,31 @@
             @keyframes transform-to-yes {
                 0% {
                     transform: scale(1);
-                    background: linear-gradient(to right, #64748b, #475569);
+                    background: linear-gradient(
+                        to right,
+                        #2d5016,
+                        #3a6b1f
+                    ); /* Kashmir green shades */
                 }
 
                 50% {
                     transform: scale(1.2);
-                    background: linear-gradient(to right, #8b5a2b, #a67c52);
-                    box-shadow: 0 10px 30px rgba(139, 90, 43, 0.4);
+                    background: linear-gradient(
+                        to right,
+                        #ff671f,
+                        #ff8c42
+                    ); /* Saffron shades */
+                    box-shadow: 0 10px 30px rgba(255, 103, 31, 0.4);
                 }
 
                 100% {
                     transform: scale(1);
-                    background: linear-gradient(to right, #8b5a2b, #a67c52);
-                    box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3);
+                    background: linear-gradient(
+                        to right,
+                        #ff671f,
+                        #ff8c42
+                    ); /* Saffron shades */
+                    box-shadow: 0 4px 15px rgba(255, 103, 31, 0.3);
                 }
             }
 
@@ -206,45 +218,26 @@
                 body {
                     background: linear-gradient(
                         135deg,
-                        #3a271c 0%,
-                        #5a3f28 20%,
-                        #1a130e 100%
+                        #b34700 0%,
+                        /* Darker saffron */ #2c2c2c 20%,
+                        /* Dark gray */ #024c27 100% /* Darker green */
                     );
                 }
 
                 .modal-content {
-                    background: linear-gradient(to bottom, #2a1f17, #1a130e);
-                    color: #f3e9dc;
+                    background: linear-gradient(to bottom, #1a1a1a, #0d0d0d);
+                    color: #ffffff;
                 }
 
                 .heading,
                 .fluid-text-base,
                 .fluid-text-lg {
-                    color: #f3e9dc;
+                    color: #ffffff;
                 }
             }
         </style>
     </head>
     <body class="overflow-hidden">
-        <!-- Protection Overlay -->
-        <div id="protectionOverlay" class="protection-overlay hidden">
-            <div class="protection-message">
-                <i class="fas fa-exclamation-triangle fa-2x mb-4"></i>
-                <p class="text-2xl font-bold mb-2">Hey! No peeking! 👀</p>
-            </div>
-            <div class="protection-subtitle mb-6">
-                <p class="text-lg">
-                    Come back and enjoy the coffee invitation properly! ☕
-                </p>
-            </div>
-            <button
-                id="closeProtectionBtn"
-                class="bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all duration-300"
-            >
-                <i class="fas fa-arrow-left mr-2"></i> Go Back
-            </button>
-        </div>
-
         <!-- Toast Notification -->
         <div id="toast" class="toast">
             <div class="toast-content flex items-center gap-2">
@@ -261,24 +254,22 @@
             <div
                 class="flex justify-center space-x-2 sm:space-x-3 md:space-x-4 mb-2 sm:mb-3 z-10"
             >
-                <i class="fas fa-coffee coffee-cup text-2xl sm:text-3xl"></i>
-                <i class="fas fa-mug-hot coffee-cup text-3xl sm:text-4xl"></i>
-                <i class="fas fa-coffee coffee-cup text-2xl sm:text-3xl"></i>
+                <i class="fas fa-flag text-2xl sm:text-3xl" style="color: #046A38;"></i>
+                <i class="fas fa-mountain text-3xl sm:text-4xl" style="color: #046A38;"></i>
+                <i class="fas fa-flag text-2xl sm:text-3xl" style="color: #046A38;"></i>
             </div>
 
             <!-- Heading -->
             <h1
-                class="heading text-3xl sm:text-4xl md:text-5xl font-bold text-amber-900 dark:text-amber-100 mb-2 sm:mb-3 px-2 text-center z-10 leading-tight"
+                class="heading text-3xl sm:text-4xl md:text-5xl font-bold text-[#046A38] dark:text-green-200 mb-2 sm:mb-3 px-2 text-center z-10 leading-tight"
             >
                 Do you stand with kashmir?
             </h1>
 
             <p
-                class="text-base sm:text-lg text-amber-800 dark:text-amber-200 mb-4 sm:mb-5 md:mb-6 px-4 text-center z-10"
+                class="text-base sm:text-lg text-[#046A38] dark:text-green-200 mb-4 sm:mb-5 md:mb-6 px-4 text-center z-10 font-medium"
             >
-                <span
-                    class="text-transparent bg-clip-text bg-gradient-to-r from-amber-700 to-amber-900"
-                >
+                <span class="text-[#046A38] dark:text-green-200">
                     Are you with kashmir <i class="fa-solid fa-flag"></i>
                 </span>
             </p>
@@ -288,12 +279,12 @@
                 class="mb-4 sm:mb-5 md:mb-6 relative z-10 w-full max-w-xs sm:max-w-sm md:max-w-md mx-auto px-2"
             >
                 <div
-                    class="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 lg:w-44 lg:h-44 mx-auto rounded-full overflow-hidden border-4 sm:border-6 md:border-8 border-amber-100 dark:border-amber-900 shadow-xl"
+                    class="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 lg:w-44 lg:h-44 mx-auto rounded-full overflow-hidden border-4 sm:border-6 md:border-8 border-[#046A38] dark:border-green-800 shadow-xl"
                 >
                     <img
-                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
-                        alt="Coffee"
-                        id="coffeeImage"
+                        src="data:image/jpeg;base64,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"
+                        alt="Kashmir Valley"
+                        id="kashmirImage"
                         class="w-full h-full object-cover"
                     />
                 </div>
@@ -306,7 +297,7 @@
                 <!-- Yes Button -->
                 <button
                     id="yesButton"
-                    class="button-yes text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-4 sm:px-6 md:px-8 rounded-full shadow-lg transform hover:scale-105 z-20 w-full sm:w-auto min-h-[40px] sm:min-h-[45px] md:min-h-[50px] bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 transition-all duration-300 active:scale-95"
+                    class="button-yes text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-4 sm:px-6 md:px-8 rounded-full shadow-lg transform hover:scale-105 z-20 w-full sm:w-auto min-h-[40px] sm:min-h-[45px] md:min-h-[50px] bg-gradient-to-r from-[#FF671F] to-[#FF8C42] hover:from-[#E55A1B] hover:to-[#FF7A35] transition-all duration-300 active:scale-95"
                 >
                     <i class="fas fa-check mr-2 sm:mr-3"></i> No
                 </button>
@@ -314,7 +305,7 @@
                 <!-- No Button -->
                 <button
                     id="noButton"
-                    class="button-no bg-gradient-to-r from-slate-400 to-slate-500 text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-4 sm:px-6 md:px-8 rounded-full z-30 w-full sm:w-auto min-h-[40px] sm:min-h-[45px] md:min-h-[50px] transition-all duration-150 shadow-lg"
+                    class="button-no bg-gradient-to-r from-[#2D5016] to-[#3A6B1F] text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-4 sm:px-6 md:px-8 rounded-full z-30 w-full sm:w-auto min-h-[40px] sm:min-h-[45px] md:min-h-[50px] transition-all duration-150 shadow-lg"
                     style="
                         position: fixed;
                         transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -326,7 +317,7 @@
 
             <!-- Responsive tip -->
             <p
-                class="text-xs sm:text-sm text-amber-700 dark:text-amber-300 text-center px-4 mt-2 opacity-75"
+                class="text-xs sm:text-sm text-[#B34700] dark:text-orange-300 text-center px-4 mt-2 opacity-85 font-medium"
             >
                 <i class="fas fa-mobile-alt mr-2"></i>
                 <span class="sm:hidden"
@@ -344,59 +335,137 @@
             class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 md:p-8 z-50 hidden"
         >
             <div
-                class="modal-content rounded-xl sm:rounded-2xl shadow-2xl max-w-xs sm:max-w-sm md:max-w-lg w-full p-4 sm:p-6 md:p-8 border-2 sm:border-4 border-amber-100 dark:border-amber-900 mx-auto my-4 max-h-[90vh] overflow-y-auto bg-gradient-to-b from-amber-50 to-amber-100 dark:from-gray-900 dark:to-gray-800"
+                class="modal-content rounded-xl sm:rounded-2xl shadow-2xl max-w-xs sm:max-w-sm md:max-w-lg w-full p-4 sm:p-6 md:p-8 border-2 sm:border-4 border-[#046A38] dark:border-green-800 mx-auto my-4 max-h-[90vh] overflow-y-auto bg-gradient-to-b from-[#FFFFFF] to-[#F5F5F5] dark:from-gray-900 dark:to-gray-800"
                 style="animation: modalAppear 0.5s ease-out"
             >
                 <div class="text-center">
                     <div class="flex justify-center mb-4 sm:mb-6">
                         <i
-                            class="fas fa-mug-hot coffee-cup text-4xl sm:text-5xl md:text-6xl text-amber-900 dark:text-amber-100"
+                            class="fas fa-flag text-4xl sm:text-5xl md:text-6xl text-[#FF671F] dark:text-orange-400"
                         ></i>
                     </div>
 
                     <h2
-                        class="heading text-3xl sm:text-4xl md:text-5xl font-bold text-amber-900 dark:text-amber-100 mb-4 sm:mb-6"
+                        class="heading text-2xl sm:text-3xl md:text-4xl font-bold text-[#FF671F] dark:text-orange-300 mb-4 sm:mb-6 leading-tight"
                     >
-                        Perfect! ☕
+                        You don't stand with Kashmir
                     </h2>
 
+                    <p class="text-xl sm:text-2xl md:text-3xl font-bold text-[#D32F2F] dark:text-orange-400 mb-6">
+                        Shame on you! 😔
+                    </p>
+
                     <div
-                        class="space-y-3 sm:space-y-4 text-base sm:text-lg text-amber-900 dark:text-amber-100 mb-6 sm:mb-8"
+                        class="space-y-3 sm:space-y-4 text-base sm:text-lg text-[#C41C00] dark:text-orange-300 mb-8 sm:mb-10"
                     >
                         <p
-                            class="bg-white/80 dark:bg-gray-800/80 p-3 sm:p-4 rounded-lg sm:rounded-xl"
+                            class="bg-white/70 dark:bg-gray-800/70 p-3 sm:p-4 rounded-lg sm:rounded-xl"
                         >
                             <i
-                                class="fas fa-calendar-check text-green-500 mr-2"
+                                class="fas fa-exclamation-circle text-[#FF671F] mr-2"
                             ></i>
-                            <span class="font-semibold"
-                                >Little escape confirmed!</span
-                            >
+                            Kashmir deserves freedom and justice!
                         </p>
 
                         <p
-                            class="bg-white/80 dark:bg-gray-800/80 p-3 sm:p-4 rounded-lg sm:rounded-xl"
+                            class="bg-white/70 dark:bg-gray-800/70 p-3 sm:p-4 rounded-lg sm:rounded-xl"
                         >
                             <i
-                                class="fas fa-coffee text-amber-700 dark:text-amber-300 mr-2"
+                                class="fas fa-people-carry text-[#FF8C42] mr-2"
                             ></i>
-                            I'll text you the details soon!
+                            Millions stand together for Kashmir's rights
                         </p>
 
                         <p
-                            class="bg-white/80 dark:bg-gray-800/80 p-3 sm:p-4 rounded-lg sm:rounded-xl"
+                            class="bg-white/70 dark:bg-gray-800/70 p-3 sm:p-4 rounded-lg sm:rounded-xl"
                         >
-                            <i class="fas fa-smile text-yellow-500 mr-2"></i>
-                            Looking forward to it!
+                            <i class="fas fa-hands-helping text-[#FF671F] mr-2"></i>
+                            Will you join us in supporting their cause?
                         </p>
                     </div>
 
                     <button
                         id="closeModal"
-                        class="bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-6 sm:px-8 rounded-full shadow-lg w-full sm:w-auto min-h-[50px] transition-all duration-300 active:scale-95"
+                        class="bg-gradient-to-r from-[#FF671F] to-[#FF8C42] hover:from-[#E55A1B] hover:to-[#FF7A35] text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-6 sm:px-8 rounded-full shadow-lg w-full sm:w-auto min-h-[50px] transition-all duration-300 active:scale-95"
                     >
-                        <i class="fas fa-heart mr-2"></i> Can't Wait!
+                        <i class="fas fa-skull mr-2"></i> I am stupid
                     </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for when No is selected -->
+        <div
+            id="shameModal"
+            class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 md:p-8 z-50 hidden"
+        >
+            <div
+                class="modal-content rounded-xl sm:rounded-2xl shadow-2xl max-w-xs sm:max-w-sm md:max-w-lg w-full p-4 sm:p-6 md:p-8 border-2 sm:border-4 border-[#FF671F] dark:border-orange-600 mx-auto my-4 max-h-[90vh] overflow-y-auto bg-gradient-to-b from-[#FFF5F0] to-[#FFE8DC] dark:from-[#3d2817] dark:to-[#2a1810]"
+                style="animation: modalAppear 0.5s ease-out"
+            >
+                <div class="text-center">
+                    <div class="flex justify-center mb-4 sm:mb-6">
+                        <i
+                            class="fas fa-flag text-4xl sm:text-5xl md:text-6xl text-[#FF671F] dark:text-orange-400"
+                        ></i>
+                    </div>
+
+                    <h2
+                        class="heading text-2xl sm:text-3xl md:text-4xl font-bold text-[#FF671F] dark:text-orange-300 mb-4 sm:mb-6 leading-tight"
+                    >
+                        You don't stand with Kashmir
+                    </h2>
+
+                    <p class="text-xl sm:text-2xl md:text-3xl font-bold text-[#D32F2F] dark:text-orange-400 mb-6">
+                        Shame on you! 😔
+                    </p>
+
+                    <div
+                        class="space-y-3 sm:space-y-4 text-base sm:text-lg text-[#C41C00] dark:text-orange-300 mb-8 sm:mb-10"
+                    >
+                        <p
+                            class="bg-white/70 dark:bg-gray-800/70 p-3 sm:p-4 rounded-lg sm:rounded-xl"
+                        >
+                            <i
+                                class="fas fa-exclamation-circle text-[#FF671F] mr-2"
+                            ></i>
+                            Kashmir deserves freedom and justice!
+                        </p>
+
+                        <p
+                            class="bg-white/70 dark:bg-gray-800/70 p-3 sm:p-4 rounded-lg sm:rounded-xl"
+                        >
+                            <i
+                                class="fas fa-people-carry text-[#FF8C42] mr-2"
+                            ></i>
+                            Millions stand together for Kashmir's rights
+                        </p>
+
+                        <p
+                            class="bg-white/70 dark:bg-gray-800/70 p-3 sm:p-4 rounded-lg sm:rounded-xl"
+                        >
+                            <i class="fas fa-hands-helping text-[#FF671F] mr-2"></i>
+                            Will you join us in supporting their cause?
+                        </p>
+                    </div>
+
+                    <button
+                        id="stupidButton"
+                        class="sm:hidden bg-gradient-to-r from-[#FF671F] to-[#FF8C42] hover:from-[#E55A1B] hover:to-[#FF7A35] text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-6 sm:px-8 rounded-full shadow-lg w-full sm:w-auto min-h-[50px] transition-all duration-300 active:scale-95"
+                    >
+                        <i class="fas fa-skull mr-2"></i> I am stupid
+                    </button>
+
+                    <button
+                        id="closeShameModal"
+                        class="hidden sm:block bg-gradient-to-r from-[#FF671F] to-[#FF8C42] hover:from-[#E55A1B] hover:to-[#FF7A35] text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-6 sm:px-8 rounded-full shadow-lg w-full sm:w-auto min-h-[50px] transition-all duration-300 active:scale-95"
+                    >
+                        <i class="fas fa-redo mr-2"></i> Reconsider
+                    </button>
+
+                    <div id="stupidMessage" class="hidden mt-6 p-4 bg-gradient-to-r from-[#FF671F] to-[#046A38] rounded-lg text-center">
+                        <p class="text-white font-bold text-lg">I knew it, you're stupid! 🤦</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -424,101 +493,19 @@
                 };
 
                 // DOM Elements
-                const protectionOverlay =
-                    document.getElementById("protectionOverlay");
-                const closeProtectionBtn =
-                    document.getElementById("closeProtectionBtn");
                 const toast = document.getElementById("toast");
                 const toastMessage = document.getElementById("toastMessage");
                 const yesButton = document.getElementById("yesButton");
                 const noButton = document.getElementById("noButton");
                 const modal = document.getElementById("modal");
                 const closeModalBtn = document.getElementById("closeModal");
-                const coffeeImage = document.getElementById("coffeeImage");
-
-                // ========== PROTECTION SYSTEM ==========
-                // Disable right-click context menu
-                document.addEventListener("contextmenu", function (e) {
-                    e.preventDefault();
-                    showToastMessage("No right-clicking! ☕");
-                    showProtection("Right-clicking is not allowed here!");
-                    return false;
-                });
-
-                // Disable keyboard shortcuts for DevTools
-                document.addEventListener("keydown", function (e) {
-                    if (
-                        e.key === "F12" ||
-                        (e.ctrlKey &&
-                            e.shiftKey &&
-                            (e.key === "I" ||
-                                e.key === "J" ||
-                                e.key === "C")) ||
-                        (e.ctrlKey && e.key === "u")
-                    ) {
-                        e.preventDefault();
-                        showToastMessage("DevTools are not allowed! ☕");
-                        showProtection("DevTools access is restricted!");
-                        return false;
-                    }
-                });
-
-                // Detect DevTools opening by checking debugger
-                function checkDevTools() {
-                    const start = new Date();
-                    debugger;
-                    const end = new Date();
-                    const diff = end - start;
-
-                    if (diff > 100) {
-                        if (!state.devToolsOpened) {
-                            state.devToolsOpened = true;
-                            showProtection("DevTools detected! ☕");
-                            showToastMessage("I see you're trying to peek! 😉");
-                        }
-                    }
-
-                    setTimeout(checkDevTools, 1000);
-                }
-
-                // Detect window resize (DevTools can trigger this)
-                window.addEventListener("resize", function () {
-                    if (
-                        !document.fullscreenElement &&
-                        (Math.abs(window.innerWidth - state.originalWidth) >
-                            100 ||
-                            Math.abs(
-                                window.innerHeight - state.originalHeight,
-                            ) > 100)
-                    ) {
-                        showProtection("Trying to inspect? ☕");
-                        showToastMessage(
-                            "Come enjoy the coffee invitation! ☕",
-                        );
-                    }
-                });
-
-                // Detect iframe embedding
-                if (window.self !== window.top) {
-                    showProtection(
-                        "Please view this in a proper browser window! ☕",
-                    );
-                }
-
-                // Start DevTools detection
-                setTimeout(checkDevTools, 1000);
+                const kashmirImage = document.getElementById("kashmirImage");
+                const stupidButton = document.getElementById("stupidButton");
+                const stupidMessage = document.getElementById("stupidMessage");
+                const shameModal = document.getElementById("shameModal");
+                const closeShameModalBtn = document.getElementById("closeShameModal");
 
                 // ========== HELPER FUNCTIONS ==========
-                function showProtection(message = "No peeking allowed! ☕") {
-                    protectionOverlay.classList.remove("hidden");
-                    document.body.style.overflow = "hidden";
-                }
-
-                function closeProtectionOverlay() {
-                    protectionOverlay.classList.add("hidden");
-                    document.body.style.overflow = "hidden";
-                    showToastMessage("Thanks for coming back! ☕");
-                }
 
                 function showToastMessage(message) {
                     toastMessage.textContent = message;
@@ -601,11 +588,11 @@
                             navigator.vibrate([10, 10, 10]);
                         }
 
-                        showToastMessage("Changed your mind? 😉");
-                        transformNoToYes();
-
+                        showToastMessage("You don't stand with Kashmir! 😔");
+                        transformYesToNo();
+                        
                         setTimeout(() => {
-                            handleYesClick();
+                            handleNoClick();
                         }, 800);
                     };
 
@@ -645,9 +632,9 @@
                     });
 
                     noButton.innerHTML =
-                        '<i class="fas fa-times mr-2 sm:mr-3"></i> No';
+                        '<i class="fas fa-check mr-2 sm:mr-3"></i> Yes';
                     noButton.style.background =
-                        "linear-gradient(to right, #64748b, #475569)";
+                        "linear-gradient(to right, #FF671F, #FF8C42)";
                     noButton.style.cursor = "pointer";
                     noButton.style.pointerEvents = "auto";
                     noButton.style.animation = "mobile-pulse 2s infinite";
@@ -664,6 +651,20 @@
                         '<i class="fas fa-check mr-2 sm:mr-3"></i> Yes';
                     noButton.style.animation =
                         "transform-to-yes 0.8s ease forwards";
+                    noButton.style.cursor = "default";
+                    noButton.style.pointerEvents = "none";
+                }
+
+                function transformYesToNo() {
+                    if (!noButton || state.isNoButtonTransformed) return;
+
+                    state.isNoButtonTransformed = true;
+                    noButton.innerHTML =
+                        '<i class="fas fa-times mr-2 sm:mr-3"></i> No';
+                    noButton.style.animation =
+                        "transform-to-yes 0.8s ease forwards";
+                    noButton.style.background =
+                        "linear-gradient(to right, #2D5016, #3A6B1F)";
                     noButton.style.cursor = "default";
                     noButton.style.pointerEvents = "none";
                 }
@@ -886,11 +887,11 @@
 
                 function createConfetti() {
                     const colors = [
-                        "#8b5a2b",
-                        "#a67c52",
-                        "#d4a76a",
-                        "#6f4e37",
-                        "#b08968",
+                        "#FF671F" /* Saffron */,
+                        "#FFFFFF" /* White */,
+                        "#046A38" /* Green */,
+                        "#FF8C42" /* Light saffron */,
+                        "#024C27" /* Dark green */,
                     ];
                     const container = document.body;
                     const confettiCount = state.isMobile
@@ -935,6 +936,27 @@
                     }
                 }
 
+                function handleNoClick() {
+                    createConfetti();
+
+                    setTimeout(() => {
+                        shameModal.classList.remove("hidden");
+                        document.body.style.overflow = "hidden";
+                    }, 100);
+
+                    if (!state.isMobile && noButton) {
+                        noButton.style.transition =
+                            "all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)";
+                        noButton.style.left = "-500px";
+                        noButton.style.top = "-500px";
+                    }
+                }
+
+                function handleCloseShameModal() {
+                    shameModal.classList.add("hidden");
+                    document.body.style.overflow = "hidden";
+                }
+
                 function handleYesClick() {
                     createConfetti();
 
@@ -969,19 +991,51 @@
                 }
 
                 // Handle image error
-                coffeeImage.addEventListener("error", function (e) {
+                kashmirImage.addEventListener("error", function (e) {
                     e.target.src =
-                        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80";
+                        "https://images.unsplash.com/photo-1519166222129-4c205347c7d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80";
                 });
 
                 // ========== EVENT LISTENERS ==========
-                closeProtectionBtn.addEventListener(
-                    "click",
-                    closeProtectionOverlay,
-                );
                 yesButton.addEventListener("click", handleYesClick);
                 closeModalBtn.addEventListener("click", handleCloseModal);
+                closeShameModalBtn.addEventListener("click", handleCloseShameModal);
 
+                stupidButton.addEventListener("click", function () {
+                    stupidMessage.classList.remove("hidden");
+                    stupidButton.disabled = true;
+                    stupidButton.style.opacity = "0.5";
+
+                    setTimeout(() => {
+                        location.reload();
+                    }, 2000);
+                });
+
+                // Close modals when clicking outside
+                modal.addEventListener("click", function (e) {
+                    if (e.target === modal) {
+                        handleCloseModal();
+                    }
+                });
+
+                shameModal.addEventListener("click", function (e) {
+                    if (e.target === shameModal) {
+                        handleCloseShameModal();
+                    }
+                });
+
+                closeShameModalBtn.addEventListener("click", function (e) {
+                    const { width } = detectDevice();
+                    state.isMobile = width < 640;
+
+                    if (state.isMobile) {
+                        // On mobile, reset and show the original interface
+                        handleCloseShameModal();
+                    } else {
+                        // On desktop, just close the modal
+                        handleCloseShameModal();
+                    }
+                });
                 // Close modal when clicking outside
                 modal.addEventListener("click", function (e) {
                     if (e.target === modal) {
@@ -1035,12 +1089,6 @@
                         cleanupDesktop = setupDesktopBehavior();
                     }, 150);
                 });
-
-                // Disable console logging for protection
-                console.log = function () {};
-                console.warn = function () {};
-                console.error = function () {};
-                console.info = function () {};
             });
         </script>
     </body>

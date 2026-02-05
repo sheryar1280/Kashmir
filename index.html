@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Coffee Invitation ☕</title>
+
+        <!-- Font Awesome -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+
+        <!-- Custom Styles -->
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Poppins", sans-serif;
+                background: linear-gradient(
+                    135deg,
+                    #6f4e37 0%,
+                    #a67c52 20%,
+                    #f3e9dc 100%
+                );
+                min-height: 100vh;
+                overflow: hidden;
+                user-select: none;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                touch-action: manipulation;
+            }
+
+            .heading {
+                font-family: "Dancing Script", cursive;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            .coffee-cup {
+                color: #6f4e37;
+                animation: coffee-steam 3s infinite;
+            }
+
+            @keyframes coffee-steam {
+                0% {
+                    transform: translateY(0) scale(1);
+                }
+
+                50% {
+                    transform: translateY(-5px) scale(1.05);
+                }
+
+                100% {
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            .confetti {
+                position: fixed;
+                width: 10px;
+                height: 10px;
+                opacity: 0;
+                pointer-events: none;
+                z-index: 9998;
+            }
+
+            @keyframes confetti-fall {
+                0% {
+                    transform: translateY(-10vh) translateX(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(110vh) translateX(var(--drift))
+                        rotate(360deg);
+                    opacity: 0;
+                }
+            }
+
+            @keyframes escape-pulse {
+                0% {
+                    transform: scale(1);
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                }
+
+                50% {
+                    transform: scale(1.08);
+                    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+                }
+
+                100% {
+                    transform: scale(1);
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+                }
+            }
+
+            .toast {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: rgba(111, 78, 55, 0.9);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                z-index: 10001;
+                transform: translateX(120%);
+                transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+                font-weight: 600;
+                max-width: 90vw;
+                font-size: 0.9rem;
+            }
+
+            .toast.show {
+                transform: translateX(0);
+            }
+
+            .protection-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                text-align: center;
+                padding: 20px;
+                flex-direction: column;
+            }
+
+            @keyframes modalAppear {
+                0% {
+                    opacity: 0;
+                    transform: translateY(-20px) scale(0.9);
+                }
+
+                100% {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            @keyframes mobile-pulse {
+                0% {
+                    transform: scale(1);
+                }
+
+                50% {
+                    transform: scale(1.05);
+                }
+
+                100% {
+                    transform: scale(1);
+                }
+            }
+
+            @keyframes transform-to-yes {
+                0% {
+                    transform: scale(1);
+                    background: linear-gradient(to right, #64748b, #475569);
+                }
+
+                50% {
+                    transform: scale(1.2);
+                    background: linear-gradient(to right, #8b5a2b, #a67c52);
+                    box-shadow: 0 10px 30px rgba(139, 90, 43, 0.4);
+                }
+
+                100% {
+                    transform: scale(1);
+                    background: linear-gradient(to right, #8b5a2b, #a67c52);
+                    box-shadow: 0 4px 15px rgba(139, 90, 43, 0.3);
+                }
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+                .coffee-cup,
+                .button-no,
+                .confetti,
+                .modal-content,
+                .toast {
+                    animation: none !important;
+                    transition: none !important;
+                }
+            }
+
+            @media (prefers-color-scheme: dark) {
+                body {
+                    background: linear-gradient(
+                        135deg,
+                        #3a271c 0%,
+                        #5a3f28 20%,
+                        #1a130e 100%
+                    );
+                }
+
+                .modal-content {
+                    background: linear-gradient(to bottom, #2a1f17, #1a130e);
+                    color: #f3e9dc;
+                }
+
+                .heading,
+                .fluid-text-base,
+                .fluid-text-lg {
+                    color: #f3e9dc;
+                }
+            }
+        </style>
+    </head>
+    <body class="overflow-hidden">
+        <!-- Protection Overlay -->
+        <div id="protectionOverlay" class="protection-overlay hidden">
+            <div class="protection-message">
+                <i class="fas fa-exclamation-triangle fa-2x mb-4"></i>
+                <p class="text-2xl font-bold mb-2">Hey! No peeking! 👀</p>
+            </div>
+            <div class="protection-subtitle mb-6">
+                <p class="text-lg">
+                    Come back and enjoy the coffee invitation properly! ☕
+                </p>
+            </div>
+            <button
+                id="closeProtectionBtn"
+                class="bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 text-white font-bold py-3 px-6 rounded-full shadow-lg transition-all duration-300"
+            >
+                <i class="fas fa-arrow-left mr-2"></i> Go Back
+            </button>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <div class="toast-content flex items-center gap-2">
+                <i class="fas fa-grin-tongue-wink"></i>
+                <span id="toastMessage" class="truncate">Smooth move! 😉</span>
+            </div>
+        </div>
+
+        <!-- Main Container -->
+        <div
+            class="h-screen flex flex-col items-center justify-center p-4 sm:p-6 md:p-8 relative overflow-hidden"
+        >
+            <!-- Header with coffee cups -->
+            <div
+                class="flex justify-center space-x-2 sm:space-x-3 md:space-x-4 mb-2 sm:mb-3 z-10"
+            >
+                <i class="fas fa-coffee coffee-cup text-2xl sm:text-3xl"></i>
+                <i class="fas fa-mug-hot coffee-cup text-3xl sm:text-4xl"></i>
+                <i class="fas fa-coffee coffee-cup text-2xl sm:text-3xl"></i>
+            </div>
+
+            <!-- Heading -->
+            <h1
+                class="heading text-3xl sm:text-4xl md:text-5xl font-bold text-amber-900 dark:text-amber-100 mb-2 sm:mb-3 px-2 text-center z-10 leading-tight"
+            >
+                Do you stand with kashmir?
+            </h1>
+
+            <p
+                class="text-base sm:text-lg text-amber-800 dark:text-amber-200 mb-4 sm:mb-5 md:mb-6 px-4 text-center z-10"
+            >
+                <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-amber-700 to-amber-900"
+                >
+                    Are you with kashmir <i class="fa-solid fa-flag"></i>
+                </span>
+            </p>
+
+            <!-- Image Container -->
+            <div
+                class="mb-4 sm:mb-5 md:mb-6 relative z-10 w-full max-w-xs sm:max-w-sm md:max-w-md mx-auto px-2"
+            >
+                <div
+                    class="w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 lg:w-44 lg:h-44 mx-auto rounded-full overflow-hidden border-4 sm:border-6 md:border-8 border-amber-100 dark:border-amber-900 shadow-xl"
+                >
+                    <img
+                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"
+                        alt="Coffee"
+                        id="coffeeImage"
+                        class="w-full h-full object-cover"
+                    />
+                </div>
+            </div>
+
+            <!-- Buttons Container -->
+            <div
+                class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-5 mb-3 sm:mb-4 z-10 w-full px-4 max-w-md sm:max-w-lg mx-auto"
+            >
+                <!-- Yes Button -->
+                <button
+                    id="yesButton"
+                    class="button-yes text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-4 sm:px-6 md:px-8 rounded-full shadow-lg transform hover:scale-105 z-20 w-full sm:w-auto min-h-[40px] sm:min-h-[45px] md:min-h-[50px] bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 transition-all duration-300 active:scale-95"
+                >
+                    <i class="fas fa-check mr-2 sm:mr-3"></i> No
+                </button>
+
+                <!-- No Button -->
+                <button
+                    id="noButton"
+                    class="button-no bg-gradient-to-r from-slate-400 to-slate-500 text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-4 sm:px-6 md:px-8 rounded-full z-30 w-full sm:w-auto min-h-[40px] sm:min-h-[45px] md:min-h-[50px] transition-all duration-150 shadow-lg"
+                    style="
+                        position: fixed;
+                        transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    "
+                >
+                    <i class="fas fa-times mr-2 sm:mr-3"></i> Yes
+                </button>
+            </div>
+
+            <!-- Responsive tip -->
+            <p
+                class="text-xs sm:text-sm text-amber-700 dark:text-amber-300 text-center px-4 mt-2 opacity-75"
+            >
+                <i class="fas fa-mobile-alt mr-2"></i>
+                <span class="sm:hidden"
+                    >Tap the "No" button for a surprise!</span
+                >
+                <span class="hidden sm:inline"
+                    >Try clicking the "Yes" button... if you can catch it!</span
+                >
+            </p>
+        </div>
+
+        <!-- Modal for when Yes is selected -->
+        <div
+            id="modal"
+            class="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 md:p-8 z-50 hidden"
+        >
+            <div
+                class="modal-content rounded-xl sm:rounded-2xl shadow-2xl max-w-xs sm:max-w-sm md:max-w-lg w-full p-4 sm:p-6 md:p-8 border-2 sm:border-4 border-amber-100 dark:border-amber-900 mx-auto my-4 max-h-[90vh] overflow-y-auto bg-gradient-to-b from-amber-50 to-amber-100 dark:from-gray-900 dark:to-gray-800"
+                style="animation: modalAppear 0.5s ease-out"
+            >
+                <div class="text-center">
+                    <div class="flex justify-center mb-4 sm:mb-6">
+                        <i
+                            class="fas fa-mug-hot coffee-cup text-4xl sm:text-5xl md:text-6xl text-amber-900 dark:text-amber-100"
+                        ></i>
+                    </div>
+
+                    <h2
+                        class="heading text-3xl sm:text-4xl md:text-5xl font-bold text-amber-900 dark:text-amber-100 mb-4 sm:mb-6"
+                    >
+                        Perfect! ☕
+                    </h2>
+
+                    <div
+                        class="space-y-3 sm:space-y-4 text-base sm:text-lg text-amber-900 dark:text-amber-100 mb-6 sm:mb-8"
+                    >
+                        <p
+                            class="bg-white/80 dark:bg-gray-800/80 p-3 sm:p-4 rounded-lg sm:rounded-xl"
+                        >
+                            <i
+                                class="fas fa-calendar-check text-green-500 mr-2"
+                            ></i>
+                            <span class="font-semibold"
+                                >Little escape confirmed!</span
+                            >
+                        </p>
+
+                        <p
+                            class="bg-white/80 dark:bg-gray-800/80 p-3 sm:p-4 rounded-lg sm:rounded-xl"
+                        >
+                            <i
+                                class="fas fa-coffee text-amber-700 dark:text-amber-300 mr-2"
+                            ></i>
+                            I'll text you the details soon!
+                        </p>
+
+                        <p
+                            class="bg-white/80 dark:bg-gray-800/80 p-3 sm:p-4 rounded-lg sm:rounded-xl"
+                        >
+                            <i class="fas fa-smile text-yellow-500 mr-2"></i>
+                            Looking forward to it!
+                        </p>
+                    </div>
+
+                    <button
+                        id="closeModal"
+                        class="bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700 text-white font-bold text-base sm:text-lg md:text-xl py-2 sm:py-3 px-6 sm:px-8 rounded-full shadow-lg w-full sm:w-auto min-h-[50px] transition-all duration-300 active:scale-95"
+                    >
+                        <i class="fas fa-heart mr-2"></i> Can't Wait!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- JavaScript -->
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // State management
+                const state = {
+                    isEscaping: false,
+                    mouseX: 0,
+                    mouseY: 0,
+                    noButtonX: 0,
+                    noButtonY: 0,
+                    buttonWidth: 0,
+                    buttonHeight: 0,
+                    escapeTimeout: null,
+                    isMobile: false,
+                    isTablet: false,
+                    lastDeviceWidth: window.innerWidth,
+                    devToolsOpened: false,
+                    originalWidth: window.innerWidth,
+                    originalHeight: window.innerHeight,
+                    isNoButtonTransformed: false,
+                };
+
+                // DOM Elements
+                const protectionOverlay =
+                    document.getElementById("protectionOverlay");
+                const closeProtectionBtn =
+                    document.getElementById("closeProtectionBtn");
+                const toast = document.getElementById("toast");
+                const toastMessage = document.getElementById("toastMessage");
+                const yesButton = document.getElementById("yesButton");
+                const noButton = document.getElementById("noButton");
+                const modal = document.getElementById("modal");
+                const closeModalBtn = document.getElementById("closeModal");
+                const coffeeImage = document.getElementById("coffeeImage");
+
+                // ========== PROTECTION SYSTEM ==========
+                // Disable right-click context menu
+                document.addEventListener("contextmenu", function (e) {
+                    e.preventDefault();
+                    showToastMessage("No right-clicking! ☕");
+                    showProtection("Right-clicking is not allowed here!");
+                    return false;
+                });
+
+                // Disable keyboard shortcuts for DevTools
+                document.addEventListener("keydown", function (e) {
+                    if (
+                        e.key === "F12" ||
+                        (e.ctrlKey &&
+                            e.shiftKey &&
+                            (e.key === "I" ||
+                                e.key === "J" ||
+                                e.key === "C")) ||
+                        (e.ctrlKey && e.key === "u")
+                    ) {
+                        e.preventDefault();
+                        showToastMessage("DevTools are not allowed! ☕");
+                        showProtection("DevTools access is restricted!");
+                        return false;
+                    }
+                });
+
+                // Detect DevTools opening by checking debugger
+                function checkDevTools() {
+                    const start = new Date();
+                    debugger;
+                    const end = new Date();
+                    const diff = end - start;
+
+                    if (diff > 100) {
+                        if (!state.devToolsOpened) {
+                            state.devToolsOpened = true;
+                            showProtection("DevTools detected! ☕");
+                            showToastMessage("I see you're trying to peek! 😉");
+                        }
+                    }
+
+                    setTimeout(checkDevTools, 1000);
+                }
+
+                // Detect window resize (DevTools can trigger this)
+                window.addEventListener("resize", function () {
+                    if (
+                        !document.fullscreenElement &&
+                        (Math.abs(window.innerWidth - state.originalWidth) >
+                            100 ||
+                            Math.abs(
+                                window.innerHeight - state.originalHeight,
+                            ) > 100)
+                    ) {
+                        showProtection("Trying to inspect? ☕");
+                        showToastMessage(
+                            "Come enjoy the coffee invitation! ☕",
+                        );
+                    }
+                });
+
+                // Detect iframe embedding
+                if (window.self !== window.top) {
+                    showProtection(
+                        "Please view this in a proper browser window! ☕",
+                    );
+                }
+
+                // Start DevTools detection
+                setTimeout(checkDevTools, 1000);
+
+                // ========== HELPER FUNCTIONS ==========
+                function showProtection(message = "No peeking allowed! ☕") {
+                    protectionOverlay.classList.remove("hidden");
+                    document.body.style.overflow = "hidden";
+                }
+
+                function closeProtectionOverlay() {
+                    protectionOverlay.classList.add("hidden");
+                    document.body.style.overflow = "hidden";
+                    showToastMessage("Thanks for coming back! ☕");
+                }
+
+                function showToastMessage(message) {
+                    toastMessage.textContent = message;
+                    toast.classList.add("show");
+
+                    setTimeout(() => {
+                        toast.classList.remove("show");
+                    }, 3000);
+                }
+
+                function detectDevice() {
+                    const width = window.innerWidth;
+                    const height = window.innerHeight;
+
+                    const isMobile = width < 640;
+                    const isTablet = width >= 640 && width < 768;
+
+                    const isTouchDevice =
+                        "ontouchstart" in window ||
+                        navigator.maxTouchPoints > 0 ||
+                        navigator.msMaxTouchPoints > 0;
+
+                    const mobileDetected =
+                        isTouchDevice && (width < 768 || height < 500)
+                            ? true
+                            : isMobile;
+                    const tabletDetected = mobileDetected ? false : isTablet;
+
+                    return {
+                        isMobile: mobileDetected,
+                        isTablet: tabletDetected,
+                        isTouchDevice,
+                        width,
+                        height,
+                    };
+                }
+
+                // ========== BUTTON BEHAVIOR ==========
+                function init() {
+                    const {
+                        isMobile: mobileDetected,
+                        isTablet: tabletDetected,
+                        width,
+                    } = detectDevice();
+                    state.isMobile = mobileDetected;
+                    state.isTablet = tabletDetected;
+                    state.lastDeviceWidth = width;
+
+                    if (noButton) {
+                        noButton.style.position = "";
+                        noButton.style.left = "";
+                        noButton.style.top = "";
+                        noButton.style.transform = "";
+                        noButton.style.animation = "";
+                        noButton.style.transition =
+                            "all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1)";
+
+                        state.buttonWidth = noButton.offsetWidth;
+                        state.buttonHeight = noButton.offsetHeight;
+
+                        if (state.isMobile) {
+                            setupMobileBehavior();
+                        } else if (state.isTablet) {
+                            setupTabletBehavior();
+                        } else {
+                            setupDesktopBehavior();
+                            initializeButtonPosition();
+                        }
+                    }
+                }
+
+                function setupMobileBehavior() {
+                    if (!noButton) return;
+
+                    const handleMobileNoClick = function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        if (navigator.vibrate) {
+                            navigator.vibrate([10, 10, 10]);
+                        }
+
+                        showToastMessage("Changed your mind? 😉");
+                        transformNoToYes();
+
+                        setTimeout(() => {
+                            handleYesClick();
+                        }, 800);
+                    };
+
+                    const handleMobileNoTouch = function (e) {
+                        e.preventDefault();
+                        noButton.style.transform = "scale(0.95)";
+                        setTimeout(() => {
+                            noButton.style.transform = "scale(1)";
+                        }, 100);
+                    };
+
+                    // Remove existing listeners
+                    noButton.removeEventListener("click", handleMobileNoClick);
+                    noButton.removeEventListener(
+                        "touchstart",
+                        handleMobileNoTouch,
+                    );
+
+                    // Add new listeners
+                    noButton.addEventListener("click", handleMobileNoClick);
+                    noButton.addEventListener(
+                        "touchstart",
+                        handleMobileNoTouch,
+                    );
+
+                    noButton.addEventListener("touchstart", () => {
+                        if (navigator.vibrate) {
+                            navigator.vibrate(10);
+                        }
+                    });
+
+                    noButton.style.transition = "transform 0.1s ease";
+
+                    noButton.addEventListener("contextmenu", (e) => {
+                        e.preventDefault();
+                        return false;
+                    });
+
+                    noButton.innerHTML =
+                        '<i class="fas fa-times mr-2 sm:mr-3"></i> No';
+                    noButton.style.background =
+                        "linear-gradient(to right, #64748b, #475569)";
+                    noButton.style.cursor = "pointer";
+                    noButton.style.pointerEvents = "auto";
+                    noButton.style.animation = "mobile-pulse 2s infinite";
+                    noButton.style.position = "relative";
+                    noButton.style.left = "auto";
+                    noButton.style.top = "auto";
+                }
+
+                function transformNoToYes() {
+                    if (!noButton || state.isNoButtonTransformed) return;
+
+                    state.isNoButtonTransformed = true;
+                    noButton.innerHTML =
+                        '<i class="fas fa-check mr-2 sm:mr-3"></i> Yes';
+                    noButton.style.animation =
+                        "transform-to-yes 0.8s ease forwards";
+                    noButton.style.cursor = "default";
+                    noButton.style.pointerEvents = "none";
+                }
+
+                function setupTabletBehavior() {
+                    if (!noButton) return;
+
+                    noButton.style.position = "fixed";
+
+                    const handleTabletMouseEnter = () => {
+                        if (!state.isEscaping) {
+                            escapeToRandomPosition();
+                        }
+                    };
+
+                    const handleTabletClick = () => {
+                        escapeToRandomPosition();
+                        showToastMessage("Almost got it! 😉");
+                    };
+
+                    noButton.addEventListener(
+                        "mouseenter",
+                        handleTabletMouseEnter,
+                    );
+                    noButton.addEventListener("click", handleTabletClick);
+
+                    initializeButtonPosition();
+                }
+
+                function setupDesktopBehavior() {
+                    let lastMoveTime = 0;
+                    const moveThrottle = 8;
+
+                    const handleMouseMove = (event) => {
+                        const now = Date.now();
+                        if (now - lastMoveTime < moveThrottle) return;
+                        lastMoveTime = now;
+
+                        state.mouseX = event.clientX;
+                        state.mouseY = event.clientY;
+
+                        if (
+                            isCursorApproaching(state.mouseX, state.mouseY) &&
+                            !state.isEscaping
+                        ) {
+                            if (state.escapeTimeout) {
+                                clearTimeout(state.escapeTimeout);
+                            }
+                            escapeToRandomPosition();
+                        }
+                    };
+
+                    const handleNoButtonMouseEnter = () => {
+                        if (!state.isEscaping) {
+                            if (state.escapeTimeout) {
+                                clearTimeout(state.escapeTimeout);
+                            }
+                            escapeToRandomPosition();
+                        }
+                    };
+
+                    const handleNoButtonClick = () => {
+                        escapeToRandomPosition();
+                        showToastMessage("Changed your mind? 😉");
+                    };
+
+                    document.addEventListener("mousemove", handleMouseMove);
+
+                    if (noButton) {
+                        noButton.addEventListener(
+                            "mouseenter",
+                            handleNoButtonMouseEnter,
+                        );
+                        noButton.addEventListener("click", handleNoButtonClick);
+                    }
+
+                    // Return cleanup function
+                    return function () {
+                        document.removeEventListener(
+                            "mousemove",
+                            handleMouseMove,
+                        );
+                        if (noButton) {
+                            noButton.removeEventListener(
+                                "mouseenter",
+                                handleNoButtonMouseEnter,
+                            );
+                            noButton.removeEventListener(
+                                "click",
+                                handleNoButtonClick,
+                            );
+                        }
+                    };
+                }
+
+                function initializeButtonPosition() {
+                    if (state.isMobile || !noButton) return;
+
+                    const screenWidth = window.innerWidth;
+                    const screenHeight = window.innerHeight;
+
+                    const safeArea = {
+                        top: 60,
+                        bottom: 60,
+                        left: 30,
+                        right: 30,
+                    };
+
+                    state.noButtonX =
+                        safeArea.left +
+                        Math.random() *
+                            (screenWidth -
+                                state.buttonWidth -
+                                safeArea.left -
+                                safeArea.right);
+                    state.noButtonY =
+                        safeArea.top +
+                        Math.random() *
+                            (screenHeight -
+                                state.buttonHeight -
+                                safeArea.top -
+                                safeArea.bottom);
+
+                    noButton.style.position = "fixed";
+                    noButton.style.transition =
+                        "all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1)";
+                    noButton.style.left = `${state.noButtonX}px`;
+                    noButton.style.top = `${state.noButtonY}px`;
+                }
+
+                function escapeToRandomPosition() {
+                    if (
+                        state.isEscaping ||
+                        state.isMobile ||
+                        !noButton ||
+                        state.isNoButtonTransformed
+                    )
+                        return;
+
+                    state.isEscaping = true;
+
+                    if (state.escapeTimeout) {
+                        clearTimeout(state.escapeTimeout);
+                        state.escapeTimeout = null;
+                    }
+
+                    const screenWidth = window.innerWidth;
+                    const screenHeight = window.innerHeight;
+
+                    const safeArea = {
+                        top: 50,
+                        bottom: 50,
+                        left: 30,
+                        right: 30,
+                    };
+
+                    const minDistance = state.isTablet ? 100 : 150;
+
+                    let newX, newY;
+                    let attempts = 0;
+
+                    do {
+                        newX =
+                            safeArea.left +
+                            Math.random() *
+                                (screenWidth -
+                                    state.buttonWidth -
+                                    safeArea.left -
+                                    safeArea.right);
+                        newY =
+                            safeArea.top +
+                            Math.random() *
+                                (screenHeight -
+                                    state.buttonHeight -
+                                    safeArea.top -
+                                    safeArea.bottom);
+                        attempts++;
+
+                        const distance = Math.sqrt(
+                            Math.pow(newX - state.noButtonX, 2) +
+                                Math.pow(newY - state.noButtonY, 2),
+                        );
+
+                        if (distance > minDistance || attempts > 15) break;
+                    } while (true);
+
+                    state.noButtonX = newX;
+                    state.noButtonY = newY;
+
+                    noButton.style.transition =
+                        "all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1)";
+                    noButton.style.left = `${newX}px`;
+                    noButton.style.top = `${newY}px`;
+
+                    noButton.style.animation = "escape-pulse 0.2s ease";
+
+                    setTimeout(() => {
+                        noButton.style.animation = "";
+                        state.isEscaping = false;
+                    }, 200);
+                }
+
+                function isCursorApproaching(cursorX, cursorY) {
+                    if (state.isMobile || state.isNoButtonTransformed)
+                        return false;
+
+                    const buttonCenterX =
+                        state.noButtonX + state.buttonWidth / 2;
+                    const buttonCenterY =
+                        state.noButtonY + state.buttonHeight / 2;
+
+                    const distance = Math.sqrt(
+                        Math.pow(cursorX - buttonCenterX, 2) +
+                            Math.pow(cursorY - buttonCenterY, 2),
+                    );
+
+                    const escapeRadius = state.isTablet ? 80 : 100;
+                    return distance < escapeRadius;
+                }
+
+                function createConfetti() {
+                    const colors = [
+                        "#8b5a2b",
+                        "#a67c52",
+                        "#d4a76a",
+                        "#6f4e37",
+                        "#b08968",
+                    ];
+                    const container = document.body;
+                    const confettiCount = state.isMobile
+                        ? 30
+                        : state.isTablet
+                          ? 50
+                          : 70;
+
+                    for (let i = 0; i < confettiCount; i++) {
+                        const confetti = document.createElement("div");
+                        confetti.classList.add("confetti");
+
+                        const color =
+                            colors[Math.floor(Math.random() * colors.length)];
+                        const size = Math.random() * 8 + 4;
+                        const left = Math.random() * 100;
+                        const duration = Math.random() * 3 + 2;
+                        const delay = Math.random() * 2;
+                        const drift = Math.random() * 40 - 20;
+
+                        confetti.style.backgroundColor = color;
+                        confetti.style.width = `${size}px`;
+                        confetti.style.height = `${size}px`;
+                        confetti.style.left = `${left}vw`;
+                        confetti.style.top = `${-5 - Math.random() * 5}vh`;
+                        confetti.style.borderRadius =
+                            Math.random() > 0.5 ? "50%" : "0";
+                        confetti.style.setProperty("--drift", `${drift}px`);
+
+                        confetti.style.animation = `confetti-fall ${duration}s ease-in ${delay}s forwards`;
+
+                        container.appendChild(confetti);
+
+                        setTimeout(
+                            () => {
+                                if (confetti.parentNode) {
+                                    confetti.remove();
+                                }
+                            },
+                            (duration + delay) * 1000,
+                        );
+                    }
+                }
+
+                function handleYesClick() {
+                    createConfetti();
+
+                    setTimeout(() => {
+                        modal.classList.remove("hidden");
+                        document.body.style.overflow = "hidden";
+                    }, 100);
+
+                    try {
+                        const audio = new Audio(
+                            "https://assets.mixkit.co/sfx/preview/mixkit-happy-crowd-laugh-464.mp3",
+                        );
+                        audio.volume = 0.3;
+                        audio
+                            .play()
+                            .catch((e) => console.log("Audio play failed:", e));
+                    } catch (e) {
+                        console.log("Audio error:", e);
+                    }
+
+                    if (!state.isMobile && noButton) {
+                        noButton.style.transition =
+                            "all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)";
+                        noButton.style.left = "-500px";
+                        noButton.style.top = "-500px";
+                    }
+                }
+
+                function handleCloseModal() {
+                    modal.classList.add("hidden");
+                    document.body.style.overflow = "hidden";
+                }
+
+                // Handle image error
+                coffeeImage.addEventListener("error", function (e) {
+                    e.target.src =
+                        "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80";
+                });
+
+                // ========== EVENT LISTENERS ==========
+                closeProtectionBtn.addEventListener(
+                    "click",
+                    closeProtectionOverlay,
+                );
+                yesButton.addEventListener("click", handleYesClick);
+                closeModalBtn.addEventListener("click", handleCloseModal);
+
+                // Close modal when clicking outside
+                modal.addEventListener("click", function (e) {
+                    if (e.target === modal) {
+                        handleCloseModal();
+                    }
+                });
+
+                // Initialize on page load
+                init();
+                document.body.style.overflow = "hidden";
+
+                // Setup desktop behavior
+                let cleanupDesktop = setupDesktopBehavior();
+
+                // Handle window resize
+                let resizeTimeout;
+                window.addEventListener("resize", function () {
+                    clearTimeout(resizeTimeout);
+                    resizeTimeout = setTimeout(() => {
+                        const { width } = detectDevice();
+
+                        if (
+                            Math.abs(width - state.lastDeviceWidth) > 50 ||
+                            (width < 640 && state.lastDeviceWidth >= 640) ||
+                            (width >= 640 && state.lastDeviceWidth < 640)
+                        ) {
+                            // Cleanup old listeners
+                            if (cleanupDesktop) cleanupDesktop();
+
+                            // Reinitialize
+                            init();
+
+                            // Setup new desktop behavior
+                            cleanupDesktop = setupDesktopBehavior();
+                        }
+
+                        state.lastDeviceWidth = width;
+                    }, 250);
+                });
+
+                // Handle orientation change
+                window.addEventListener("orientationchange", function () {
+                    setTimeout(() => {
+                        // Cleanup old listeners
+                        if (cleanupDesktop) cleanupDesktop();
+
+                        // Reinitialize
+                        init();
+
+                        // Setup new desktop behavior
+                        cleanupDesktop = setupDesktopBehavior();
+                    }, 150);
+                });
+
+                // Disable console logging for protection
+                console.log = function () {};
+                console.warn = function () {};
+                console.error = function () {};
+                console.info = function () {};
+            });
+        </script>
+    </body>
+</html>

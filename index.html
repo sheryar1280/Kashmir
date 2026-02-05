@@ -3,7 +3,10 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Coffee Invitation ☕</title>
+        <title>Kashmir Day</title>
+        
+        <!-- Kashmir Flag Favicon -->
+        <link rel="icon" type="image/svg+xml" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARMAAAC3CAMAAAAGjUrGAAAAk1BMVEUBQRz/mQD///8ANAAAKAAAJgAAMQAAOxAAKwD6/PsAOQtRblpbcWG9x8CstK51iHrp7OoSSCYAOh3fiwqlchIAPhYAMgAALgAAIwDP1tEANgBrgnKksagxVz3W3NgMRSFAYkohTjDz9fO3wbqFl4qVpJkAPh1Xc1/k6OXR2NMpUzZUcV1geWcAGwCHmY1JaFKRahScsHklAAAE2ElEQVR4nO3ca3eqOBiG4UxAOThsdWYiBcED6q5tnTr//9eNx1fLWyihdkXhub7stZd+8V4BEggVf9yLf36Le2E6BUETDk04NOHQhEMTDk04NOHQhEMTDk04NOHQhEMTDk04NOHQhEMT7htNVKxuWKQJTRx7tpjdNIrpFKRmE2U/T2Tq3DLJozfpphPpTW+b5LGbqE4ipZzfOMlDN/GH612SrX/jJI/cxNruishVWPDxtPZ513QKot1ktNknWT8VfGwF87pRTKcguk2sQxKZFv3w0SIbHT9TVkua+IcDRy6KjhwRJ3Ji7/513HQxbEUTNT0kkcUnjXgpZfQUdzYvchW3oklnfUgSFA4T4Yx3nyfLgZSZrZfkQZt0V8dhsi2emjgzebLRvVibTkF0mqjX46/NOoVf8TtvpySR7jB5zCb2y/Hn/iq6osR2f30eJkPtS7LpFESjidM7HxWfHzpquvLORaSnv0A0nYJoNHFPw0QWnCjmQSYvPO0JrekUpHqT89lEDorOFJbtb5LoPFYySzOK6RSkehMrOZ89i6/Ewon/XewHyWH+r3mWNZ2CVG/SOR8Zi1HZ1+J9utR9W0XepPSLDWiiaOKRlC5k4vfD1N+Ju3b62vAm8YqalM7Z/TGdhBt/Pgmjak3UVi41FzoP28SmC23hlO3YZF4yzW1YE4tmHkG39IuqYErXvCYqpSaTkmvxXt1716ZTkKpNnDdq4tU8NprXZHOZtusv7xraZHxp0r/5Y4wHbXI1Tr44ybanSe/SRLposqfm8qcPHtMpSPV57FWTifZ9xWY2cQdXUUpuUrepSTe4Hig/MUUxnYJUXxe/XzWR4x84o5hOQarfP7k+yUqv3tK3YU2Evb6OEhVtLGhVk8tNpYPCDShtaiLUhyZyXGk2q7E0Mp2CaDQJg49RNhWidHvVo5hOQXTGyfxjE9n/co7/tHhudhMRLnJRkqfSX+x0XyKNpZHpFERrr4WfayLXw5JHOO42K9m805Qm8TgfRa7sgpmK5e9G1VJnT5vpFERvn5IdsCjZ0uUPhp3Q3z8OjLSWAKZTEM09fh9WgideMuuMfOqyfwL4fGin+RTddAqi2UQJj0fZ/frFcmbZ7k7H6b0Hp+9o7pQ1nYLo7o91Xj9rchwvg/U6u/r/THOdaDoF0d5H7c8/HSlc2oo9fkeOWn8dRA6G2ncTTKcgNd7LUHZ+7sYFof4zINMpSK13mtxNVlrEG9e5YWs6Ban3npcfJiVJEqvWXTjTKUjddyQtVVQlmdZ8JGY6Ban/Lq3l9iMW5KUfjlr3/s41P+xukug8s82iZGOF37h3bToF+eZ76I4Vuq4zT+fKdUPre099TKcgN3k3X6lb7L4wnYLg7xVwaMKhCYcmHJpwaMKhCYcmHJpwaMKhCYcmHJpwd9Tk73vx3/00+ete3E8SAAAAMMyBPNGDPPHlppb2QRMOTTg04dCEQxMOTTg04dCEQxNO2JBnegkKAAAAwHQgT3iQh/UOhyYcmnBowqEJhyYcmnBowqEJJ/6EPOzJ4UwvQQEAAFqvC3kigDysdzg04dCEQxMOTTg04dCEQxMOTTjxC/KEBXmml6AAAACt50Oe6EMe1jscmnBowqEJhyYcmnBowqEJhyacGECecCHP9BIUAAAAgBlC3v8zA32+atm0EQAAAABJRU5ErkJggg==">
 
         <!-- Font Awesome -->
         <link
@@ -579,6 +582,9 @@
 
                 function setupMobileBehavior() {
                     if (!noButton) return;
+
+                    // Reset the transformed state for mobile
+                    state.isNoButtonTransformed = false;
 
                     const handleMobileNoClick = function (e) {
                         e.preventDefault();
